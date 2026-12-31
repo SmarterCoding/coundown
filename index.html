@@ -3,11 +3,13 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Welcome 2027 | New Year Celebration</title>
+<!-- Google Font -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-
+<!-- Font Awesome 6 -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <style>
 :root {
     --gold: #f8d88b;
@@ -16,284 +18,430 @@
     --muted: #aaa9c1;
 }
 
-* { margin:0; padding:0; box-sizing:border-box; }
-
-body {
-    font-family:'Outfit',sans-serif;
-    background:#070711;
-    color:white;
-    min-height:100vh;
-    overflow-x:hidden;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
+body {
+    font-family: 'Outfit', sans-serif;
+    background: #070711;
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND */
+
 body::before {
-    content:"";
-    position:fixed;
-    inset:0;
+    content: "";
+    position: fixed;
+    inset: 0;
     background:
-      radial-gradient(ellipse at 50% 40%,rgba(104,73,171,.25),transparent 55%),
-      radial-gradient(ellipse at 10% 90%,rgba(190,112,77,.12),transparent 40%),
-      linear-gradient(145deg,#080812,#101027 55%,#080812);
-    z-index:-2;
+        radial-gradient(ellipse at 50% 40%, rgba(104,73,171,.25), transparent 55%),
+        radial-gradient(ellipse at 10% 90%, rgba(190,112,77,.12), transparent 40%),
+        linear-gradient(145deg, #080812, #101027 55%, #080812);
+    z-index: -2;
 }
 
 body::after {
-    content:"";
-    position:fixed;
-    inset:0;
-    background-image:radial-gradient(#fff 1px,transparent 1px);
-    background-size:65px 65px;
-    opacity:.12;
-    pointer-events:none;
-    z-index:-1;
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(#fff 1px, transparent 1px);
+    background-size: 65px 65px;
+    opacity: .12;
+    pointer-events: none;
+    z-index: -1;
 }
+
+/* FIREWORKS */
 
 #fireworks {
-    position:fixed;
-    inset:0;
-    width:100%;
-    height:100%;
-    pointer-events:none;
-    z-index:5;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
 }
 
+/* NAVBAR */
+
 nav {
-    max-width:1250px;
-    margin:auto;
-    padding:28px 30px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
+    max-width: 1250px;
+    margin: auto;
+    padding: 28px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .brand {
-    color:var(--gold);
-    font-size:17px;
-    font-weight:800;
-    letter-spacing:3px;
+    color: var(--gold);
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.brand i {
+    margin-right: 8px;
 }
 
 .nav-right {
-    font-size:12px;
-    color:var(--muted);
-    letter-spacing:2px;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 2px;
+}
+
+.nav-right i {
+    color: var(--gold);
+    margin-right: 5px;
 }
 
 .nav-dot {
-    display:inline-block;
-    width:7px;
-    height:7px;
-    background:#65e6a2;
-    border-radius:50%;
-    margin-right:8px;
-    box-shadow:0 0 12px #65e6a2;
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #65e6a2;
+    border-radius: 50%;
+    margin-right: 8px;
+    box-shadow: 0 0 12px #65e6a2;
 }
 
+/* HERO */
+
 main {
-    min-height:calc(100vh - 100px);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-    padding:35px 20px 65px;
+    min-height: calc(100vh - 100px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 35px 20px 65px;
 }
 
 .hero {
-    width:100%;
-    max-width:950px;
-    animation:appear 1.2s ease both;
+    width: 100%;
+    max-width: 950px;
+    animation: appear 1.2s ease both;
 }
 
 @keyframes appear {
-    from {opacity:0;transform:translateY(35px)}
-    to {opacity:1;transform:translateY(0)}
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
+
+/* EYEBROW */
 
 .eyebrow {
-    display:inline-flex;
-    align-items:center;
-    gap:12px;
-    padding:10px 22px;
-    border:1px solid rgba(248,216,139,.3);
-    border-radius:50px;
-    color:var(--gold);
-    font-size:11px;
-    font-weight:600;
-    letter-spacing:4px;
-    background:rgba(255,255,255,.035);
-    margin-bottom:32px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 22px;
+    border: 1px solid rgba(248,216,139,.3);
+    border-radius: 50px;
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    background: rgba(255,255,255,.035);
+    margin-bottom: 32px;
 }
 
-.eyebrow::before,.eyebrow::after {
-    content:"✦";
-    font-size:12px;
+.eyebrow i {
+    font-size: 12px;
 }
+
+/* HEADING */
 
 .heading {
-    font-size:clamp(70px,14vw,155px);
-    line-height:.95;
-    font-weight:900;
-    letter-spacing:-8px;
-    background:linear-gradient(180deg,#fff 10%,#f9df9e 48%,#bc8434 100%);
-    -webkit-background-clip:text;
-    background-clip:text;
-    color:transparent;
-    filter:drop-shadow(0 0 45px rgba(248,216,139,.2));
+    font-size: clamp(70px, 14vw, 155px);
+    line-height: .95;
+    font-weight: 900;
+    letter-spacing: -8px;
+    background: linear-gradient(
+        180deg,
+        #fff 10%,
+        #f9df9e 48%,
+        #bc8434 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 45px rgba(248,216,139,.2));
 }
 
 .heading span {
-    display:block;
+    display: block;
 }
+
+/* DESCRIPTION */
 
 .description {
-    margin:25px auto 35px;
-    color:#b9b7d0;
-    font-size:16px;
-    line-height:1.8;
-    max-width:550px;
-    font-weight:300;
+    margin: 25px auto 35px;
+    color: #b9b7d0;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 550px;
+    font-weight: 300;
 }
 
+/* YEAR */
+
 .year-line {
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    gap:25px;
-    margin-bottom:38px;
-    color:#aaa8bd;
-    font-size:13px;
-    letter-spacing:5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 38px;
+    color: #aaa8bd;
+    font-size: 13px;
+    letter-spacing: 5px;
 }
 
 .year-line strong {
-    color:var(--gold);
-    font-size:19px;
+    color: var(--gold);
+    font-size: 19px;
 }
 
 .year-line .arrow {
-    color:#8176ad;
-    font-size:24px;
+    color: #8176ad;
+    font-size: 24px;
 }
 
+/* COUNTDOWN */
+
 .countdown {
-    display:grid;
-    grid-template-columns:repeat(4,minmax(0,1fr));
-    gap:14px;
-    max-width:700px;
-    margin:0 auto 38px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap: 14px;
+    max-width: 700px;
+    margin: 0 auto 38px;
 }
 
 .time-card {
-    padding:25px 10px;
-    border-radius:18px;
-    border:1px solid rgba(255,255,255,.12);
-    background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025));
-    backdrop-filter:blur(18px);
-    box-shadow:0 15px 45px rgba(0,0,0,.2);
-    transition:.3s;
+    padding: 25px 10px;
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,.12);
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.09),
+        rgba(255,255,255,.025)
+    );
+    backdrop-filter: blur(18px);
+    box-shadow: 0 15px 45px rgba(0,0,0,.2);
+    transition: .3s;
 }
 
 .time-card:hover {
-    transform:translateY(-6px);
-    border-color:rgba(248,216,139,.55);
-    box-shadow:0 15px 45px rgba(248,216,139,.08);
+    transform: translateY(-6px);
+    border-color: rgba(248,216,139,.55);
+    box-shadow: 0 15px 45px rgba(248,216,139,.08);
+}
+
+.time-card > i {
+    display: block;
+    color: var(--gold);
+    font-size: 21px;
+    margin-bottom: 12px;
 }
 
 .number {
-    display:block;
-    font-size:clamp(32px,5vw,55px);
-    font-weight:800;
-    color:white;
-    font-variant-numeric:tabular-nums;
+    display: block;
+    font-size: clamp(32px,5vw,55px);
+    font-weight: 800;
+    color: white;
+    font-variant-numeric: tabular-nums;
 }
 
 .unit {
-    display:block;
-    margin-top:8px;
-    font-size:10px;
-    letter-spacing:4px;
-    color:var(--gold);
-    text-transform:uppercase;
+    display: block;
+    margin-top: 8px;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+}
+
+/* BUTTONS */
+
+.buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
 .cta {
-    display:inline-flex;
-    justify-content:center;
-    align-items:center;
-    gap:12px;
-    padding:17px 35px;
-    border:0;
-    border-radius:50px;
-    color:#17101a;
-    background:linear-gradient(120deg,#fff0be,#d6a54e);
-    font-family:inherit;
-    font-weight:800;
-    font-size:12px;
-    letter-spacing:2px;
-    cursor:pointer;
-    transition:.3s;
-    box-shadow:0 5px 35px rgba(214,165,78,.2);
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 17px 30px;
+    border: 0;
+    border-radius: 50px;
+    color: #17101a;
+    background: linear-gradient(120deg, #fff0be, #d6a54e);
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: .3s;
+    box-shadow: 0 5px 35px rgba(214,165,78,.2);
 }
 
 .cta:hover {
-    transform:translateY(-4px);
-    box-shadow:0 10px 45px rgba(214,165,78,.45);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 45px rgba(214,165,78,.45);
 }
+
+.cta i {
+    font-size: 16px;
+}
+
+.voice-btn {
+    color: white;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(248,216,139,.4);
+    box-shadow: none;
+}
+
+.voice-btn:hover {
+    background: rgba(248,216,139,.13);
+}
+
+/* VOICE STATUS */
+
+#voiceStatus {
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: .5px;
+}
+
+#voiceStatus i {
+    color: var(--gold);
+    margin-right: 5px;
+}
+
+/* FOOTER */
 
 .footer {
-    margin-top:65px;
-    color:#74738c;
-    font-size:11px;
-    letter-spacing:3px;
+    margin-top: 65px;
+    color: #74738c;
+    font-size: 11px;
+    letter-spacing: 3px;
 }
 
-.footer span { color:var(--gold); }
+.footer span {
+    color: var(--gold);
+}
 
 footer {
-    text-align:center;
-    padding:18px;
-    color:#626179;
-    font-size:11px;
-    letter-spacing:2px;
+    text-align: center;
+    padding: 18px;
+    color: #626179;
+    font-size: 11px;
+    letter-spacing: 2px;
 }
 
-@media(max-width:600px) {
-    nav { padding:22px 18px; }
-    .brand {font-size:13px;letter-spacing:2px}
-    .nav-right {font-size:9px}
-    .heading {letter-spacing:-4px}
-    .countdown {gap:9px}
-    .time-card {padding:22px 5px;border-radius:13px}
-    .unit {letter-spacing:2px;font-size:9px}
-    .description {font-size:14px}
-    .eyebrow {font-size:9px;letter-spacing:2px}
-    .footer {margin-top:45px}
+/* MOBILE */
+
+@media(max-width: 600px) {
+    nav {
+        padding: 22px 18px;
+    }
+
+    .brand {
+        font-size: 13px;
+        letter-spacing: 2px;
+    }
+
+    .nav-right {
+        font-size: 9px;
+    }
+
+    .heading {
+        letter-spacing: -4px;
+    }
+
+    .countdown {
+        gap: 9px;
+    }
+
+    .time-card {
+        padding: 22px 5px;
+        border-radius: 13px;
+    }
+
+    .unit {
+        letter-spacing: 2px;
+        font-size: 9px;
+    }
+
+    .description {
+        font-size: 14px;
+    }
+
+    .eyebrow {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .cta {
+        width: 100%;
+        max-width: 300px;
+        padding: 16px 15px;
+        font-size: 11px;
+    }
+
+    .footer {
+        margin-top: 45px;
+    }
 }
 
-@media(prefers-reduced-motion:reduce) {
-    *,*::before,*::after {
-        animation:none!important;
-        transition:none!important;
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
     }
 }
 </style>
 </head>
-
 <body>
-
 <canvas id="fireworks"></canvas>
-
+<!-- NAVBAR -->
 <nav>
-    <div class="brand">✦ NEW YEAR 2027</div>
+    <div class="brand">
+        <i class="fa-solid fa-star"></i>
+        NEW YEAR 2027
+    </div>
+
     <div class="nav-right">
-        <span class="nav-dot"></span> LIVE COUNTDOWN
+        <span class="nav-dot"></span>
+        <i class="fa-solid fa-clock"></i>
+        LIVE COUNTDOWN
     </div>
 </nav>
 
+<!-- MAIN -->
 <main>
 <section class="hero">
 
-    <div class="eyebrow">A SPECIAL MOMENT IS COMING</div>
+    <div class="eyebrow">
+        <i class="fa-solid fa-sparkles"></i>
+        A SPECIAL MOMENT IS COMING
+        <i class="fa-solid fa-sparkles"></i>
+    </div>
 
     <h1 class="heading" id="heading">
         <span>2027</span>
@@ -307,41 +455,64 @@ footer {
 
     <div class="year-line">
         <span>GOODBYE <strong>2026</strong></span>
-        <span class="arrow">→</span>
+        <i class="fa-solid fa-arrow-right arrow"></i>
         <span>HELLO <strong>2027</strong></span>
     </div>
 
+    <!-- COUNTDOWN -->
     <div class="countdown" id="countdown">
 
         <div class="time-card">
+            <i class="fa-solid fa-calendar-days"></i>
             <span class="number" id="days">00</span>
             <span class="unit">Days</span>
         </div>
 
         <div class="time-card">
+            <i class="fa-solid fa-clock"></i>
             <span class="number" id="hours">00</span>
             <span class="unit">Hours</span>
         </div>
 
         <div class="time-card">
+            <i class="fa-solid fa-hourglass-half"></i>
             <span class="number" id="minutes">00</span>
             <span class="unit">Minutes</span>
         </div>
 
         <div class="time-card">
+            <i class="fa-solid fa-stopwatch"></i>
             <span class="number" id="seconds">00</span>
             <span class="unit">Seconds</span>
         </div>
 
     </div>
 
-    <button class="cta" onclick="celebrate()">
-        ✨ &nbsp; CELEBRATE WITH US
-    </button>
+    <!-- BUTTONS -->
+    <div class="buttons">
+
+        <button class="cta" onclick="celebrate()">
+            <i class="fa-solid fa-champagne-glasses"></i>
+            CELEBRATE WITH US
+        </button>
+
+        <button class="cta voice-btn" id="voiceButton" onclick="enableVoice()">
+            <i class="fa-solid fa-volume-high"></i>
+            ENABLE NEW YEAR VOICE
+        </button>
+
+    </div>
+
+    <p id="voiceStatus">
+        <i class="fa-solid fa-circle-info"></i>
+        Enable voice to hear your New Year greeting at midnight.
+    </p>
 
     <div class="footer">
-        MADE WITH <span>♥</span> &nbsp; FOR A BEAUTIFUL NEW YEAR
+        MADE WITH <span><i class="fa-solid fa-heart"></i></span>
+        FOR A BEAUTIFUL NEW YEAR
         <br><br>
+        <i class="fa-solid fa-location-dot"></i>
         PHNOM PENH, CAMBODIA · UTC+7
     </div>
 
@@ -353,53 +524,60 @@ footer {
 </footer>
 
 <script>
-const target = new Date("2027-01-01T00:00:00+07:00").getTime();
 
-// ====================================
-// NEW YEAR VOICE GREETING
-// ====================================
+// ========================================
+// CONFIGURATION
+// ========================================
 
+// Cambodia timezone UTC+7
+const target = new Date(
+    "2027-01-01T00:00:00+07:00"
+).getTime();
+
+let timer = null;
 let voiceEnabled = false;
 let greetingPlayed = false;
+let newYearReached = false;
+
+
+// ========================================
+// VOICE GREETING
+// ========================================
 
 function enableVoice() {
-
     if (!("speechSynthesis" in window)) {
-        document.getElementById("voiceStatus").textContent =
-            "Voice is not supported by this browser.";
+        document.getElementById("voiceStatus").innerHTML =
+            '<i class="fa-solid fa-triangle-exclamation"></i> ' +
+            'Voice is not supported by this browser.';
         return;
     }
-
     voiceEnabled = true;
-
-    // Unlock speech through user interaction
+    const button = document.getElementById("voiceButton");
+    button.innerHTML =
+        '<i class="fa-solid fa-circle-check"></i> VOICE ENABLED';
+    button.style.borderColor = "#65e6a2";
+    document.getElementById("voiceStatus").innerHTML =
+        '<i class="fa-solid fa-volume-high"></i> ' +
+        'Voice enabled! Waiting for New Year 2027.';
+    // Test voice through user interaction
     window.speechSynthesis.cancel();
-
     const test = new SpeechSynthesisUtterance(
         "Voice greeting enabled. Happy New Year 2027!"
     );
-
     test.lang = "en-US";
     test.rate = 0.9;
-    test.pitch = 1.1;
+    test.pitch = 1.05;
     test.volume = 0.8;
-
-    test.onend = function() {
-        document.getElementById("voiceStatus").textContent =
-            "✓ Voice enabled! Waiting for New Year 2027.";
-    };
-
     window.speechSynthesis.speak(test);
-
-    document.getElementById("voiceButton").textContent =
-        "✓ VOICE ENABLED";
+    // If the countdown already finished, play greeting now
+    if (newYearReached) {
+        speakNewYearGreeting();
+    }
 }
 
-// Select a suitable English voice
+// Select English voice
 function getNewYearVoice() {
-
     const voices = window.speechSynthesis.getVoices();
-
     return voices.find(v =>
         v.lang === "en-US" && /female/i.test(v.name)
     ) || voices.find(v =>
@@ -407,15 +585,12 @@ function getNewYearVoice() {
     ) || null;
 }
 
+
 // Speak New Year wishes
 function speakNewYearGreeting() {
-
     if (!voiceEnabled || greetingPlayed) return;
-
     greetingPlayed = true;
-
     window.speechSynthesis.cancel();
-
     const greeting = new SpeechSynthesisUtterance(
         "Happy New Year 2027! " +
         "Welcome to a brand new year! " +
@@ -423,6 +598,7 @@ function speakNewYearGreeting() {
         "good health, love, and prosperity. " +
         "May all your dreams come true. " +
         "Wishing you and your family a wonderful year ahead. " +
+        "Thank you for being part of our journey. " +
         "Happy New Year 2027!"
     );
 
@@ -432,24 +608,24 @@ function speakNewYearGreeting() {
     greeting.pitch = 1.05;
     greeting.volume = 1;
 
+    greeting.onend = function() {
+        document.getElementById("voiceStatus").innerHTML =
+            '<i class="fa-solid fa-circle-check"></i> ' +
+            'New Year greeting completed.';
+    };
     window.speechSynthesis.speak(greeting);
 }
 
-    speakNewYearGreeting();
-    
-function updateCountdown() {
-    let diff = target - Date.now();
 
+// ========================================
+// COUNTDOWN
+// ========================================
+function updateCountdown() {
+    const diff = target - Date.now();
     if (diff <= 0) {
-        document.getElementById("countdown").style.display="none";
-        document.getElementById("heading").innerHTML="<span>HAPPY</span><span>2027!</span>";
-        document.getElementById("description").innerHTML=
-            "May your new year be filled with happiness, success, love and prosperity.";
-        document.getElementById("voiceStatus").textContent =
-        "🎉 Welcome to 2027!";
-        celebrate();
-        
-        clearInterval(timer);
+        if (!newYearReached) {
+            onNewYearReached();
+        }
         return;
     }
 
@@ -460,94 +636,166 @@ function updateCountdown() {
         Math.floor(diff / 1000) % 60
     ];
 
-    ["days","hours","minutes","seconds"].forEach((id,i)=>{
-        document.getElementById(id).textContent =
-            String(values[i]).padStart(2,"0");
-    });
+    ["days", "hours", "minutes", "seconds"].forEach(
+        (id, i) => {
+            document.getElementById(id).textContent =
+                String(values[i]).padStart(2, "0");
+        }
+    );
 }
 
+
+// ========================================
+// NEW YEAR EVENT
+// ========================================
+function onNewYearReached() {
+    if (newYearReached) return;
+    newYearReached = true;
+    clearInterval(timer);
+    document.getElementById("countdown").style.display = "none";
+    document.getElementById("heading").innerHTML =
+        "<span>HAPPY</span><span>2027!</span>";
+    document.getElementById("description").innerHTML =
+        "May your new year be filled with happiness, " +
+        "success, love and prosperity!";
+    document.getElementById("voiceStatus").innerHTML =
+        '<i class="fa-solid fa-gift"></i> ' +
+        'Welcome to 2027! Happy New Year!';
+    document.getElementById("voiceButton").innerHTML =
+        '<i class="fa-solid fa-volume-high"></i> PLAY NEW YEAR WISHES';
+    // Big fireworks celebration
+    for (let i = 0; i < 15; i++) {
+        setTimeout(() => {
+            burst(
+                Math.random() * window.innerWidth,
+                Math.random() * window.innerHeight * 0.65
+            );
+        }, i * 250);
+    }
+
+    // Automatic voice greeting if enabled
+    speakNewYearGreeting();
+}
+
+// Start countdown
 updateCountdown();
-const timer = setInterval(updateCountdown,1000);
-
-// Fireworks
-const canvas=document.getElementById("fireworks");
-const ctx=canvas.getContext("2d");
-let particles=[];
-
-function resize() {
-    const dpr=Math.min(window.devicePixelRatio||1,2);
-    canvas.width=innerWidth*dpr;
-    canvas.height=innerHeight*dpr;
-    canvas.style.width=innerWidth+"px";
-    canvas.style.height=innerHeight+"px";
-    ctx.setTransform(dpr,0,0,dpr,0,0);
+if (!newYearReached) {
+    timer = setInterval(updateCountdown, 1000);
 }
+
+// ========================================
+// FIREWORKS ANIMATION
+// ========================================
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+let particles = [];
+function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = window.innerWidth * dpr;
+    canvas.height = window.innerHeight * dpr;
+    canvas.style.width = window.innerWidth + "px";
+    canvas.style.height = window.innerHeight + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
 resize();
-window.addEventListener("resize",resize);
 
-function burst(x,y) {
-    const colors=["#f8d88b","#ffffff","#b69aff","#ff8eae","#8be7ff"];
+window.addEventListener("resize", resize);
 
-    for(let i=0;i<90;i++){
-        const angle=Math.random()*Math.PI*2;
-        const speed=Math.random()*4+1;
+// Create fireworks
+function burst(x, y) {
+    const colors = [
+        "#f8d88b",
+        "#ffffff",
+        "#b69aff",
+        "#ff8eae",
+        "#8be7ff",
+        "#ffd166"
+    ];
 
+    const color = colors[
+        Math.floor(Math.random() * colors.length)
+    ];
+
+    for (let i = 0; i < 90; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 4 + 1;
         particles.push({
-            x,y,
-            vx:Math.cos(angle)*speed,
-            vy:Math.sin(angle)*speed,
-            alpha:1,
-            color:colors[Math.floor(Math.random()*colors.length)],
-            size:Math.random()*2+1
+            x: x,
+            y: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            color: color,
+            size: Math.random() * 2 + 1
         });
     }
 }
 
-function animate(){
-    ctx.clearRect(0,0,innerWidth,innerHeight);
 
-    for(let i=particles.length-1;i>=0;i--){
-        const p=particles[i];
-        p.x+=p.vx;
-        p.y+=p.vy;
-        p.vy+=.025;
-        p.alpha-=.012;
+// Animate fireworks
+function animate() {
+    ctx.clearRect(
+        0,
+        0,
+        window.innerWidth,
+        window.innerHeight
+    );
 
-        ctx.globalAlpha=Math.max(0,p.alpha);
-        ctx.fillStyle=p.color;
+    for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.025;
+        p.alpha -= 0.012;
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.fillStyle = p.color;
         ctx.beginPath();
-        ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+        ctx.arc(
+            p.x,
+            p.y,
+            p.size,
+            0,
+            Math.PI * 2
+        );
         ctx.fill();
-
-        if(p.alpha<=0) particles.splice(i,1);
+        if (p.alpha <= 0) {
+            particles.splice(i, 1);
+        }
     }
-
-    ctx.globalAlpha=1;
+    ctx.globalAlpha = 1;
     requestAnimationFrame(animate);
 }
+
 animate();
 
-function celebrate(){
-    for(let i=0;i<9;i++){
-        setTimeout(()=>{
+// ========================================
+// CELEBRATION BUTTON
+// ========================================
+
+function celebrate() {
+    for (let i = 0; i < 12; i++) {
+        setTimeout(() => {
             burst(
-                Math.random()*innerWidth,
-                Math.random()*innerHeight*.65
+                Math.random() * window.innerWidth,
+                Math.random() * window.innerHeight * 0.65
             );
-        },i*250);
+        }, i * 200);
     }
 }
 
-// Occasional ambient fireworks
-setInterval(()=>{
-    if(!document.hidden){
+// ========================================
+// RANDOM AMBIENT FIREWORKS
+// ========================================
+setInterval(() => {
+    if (!document.hidden) {
         burst(
-            Math.random()*innerWidth,
-            Math.random()*innerHeight*.55
+            Math.random() * window.innerWidth,
+            Math.random() * window.innerHeight * 0.55
         );
     }
-},2500);
+}, 3000);
 </script>
-
 </body>
 </html>
