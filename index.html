@@ -355,6 +355,88 @@ footer {
 <script>
 const target = new Date("2027-01-01T00:00:00+07:00").getTime();
 
+// ====================================
+// NEW YEAR VOICE GREETING
+// ====================================
+
+let voiceEnabled = false;
+let greetingPlayed = false;
+
+function enableVoice() {
+
+    if (!("speechSynthesis" in window)) {
+        document.getElementById("voiceStatus").textContent =
+            "Voice is not supported by this browser.";
+        return;
+    }
+
+    voiceEnabled = true;
+
+    // Unlock speech through user interaction
+    window.speechSynthesis.cancel();
+
+    const test = new SpeechSynthesisUtterance(
+        "Voice greeting enabled. Happy New Year 2027!"
+    );
+
+    test.lang = "en-US";
+    test.rate = 0.9;
+    test.pitch = 1.1;
+    test.volume = 0.8;
+
+    test.onend = function() {
+        document.getElementById("voiceStatus").textContent =
+            "✓ Voice enabled! Waiting for New Year 2027.";
+    };
+
+    window.speechSynthesis.speak(test);
+
+    document.getElementById("voiceButton").textContent =
+        "✓ VOICE ENABLED";
+}
+
+// Select a suitable English voice
+function getNewYearVoice() {
+
+    const voices = window.speechSynthesis.getVoices();
+
+    return voices.find(v =>
+        v.lang === "en-US" && /female/i.test(v.name)
+    ) || voices.find(v =>
+        v.lang.startsWith("en")
+    ) || null;
+}
+
+// Speak New Year wishes
+function speakNewYearGreeting() {
+
+    if (!voiceEnabled || greetingPlayed) return;
+
+    greetingPlayed = true;
+
+    window.speechSynthesis.cancel();
+
+    const greeting = new SpeechSynthesisUtterance(
+        "Happy New Year 2027! " +
+        "Welcome to a brand new year! " +
+        "May this year bring you happiness, success, " +
+        "good health, love, and prosperity. " +
+        "May all your dreams come true. " +
+        "Wishing you and your family a wonderful year ahead. " +
+        "Happy New Year 2027!"
+    );
+
+    greeting.voice = getNewYearVoice();
+    greeting.lang = "en-US";
+    greeting.rate = 0.85;
+    greeting.pitch = 1.05;
+    greeting.volume = 1;
+
+    window.speechSynthesis.speak(greeting);
+}
+
+    speakNewYearGreeting();
+    
 function updateCountdown() {
     let diff = target - Date.now();
 
@@ -363,7 +445,10 @@ function updateCountdown() {
         document.getElementById("heading").innerHTML="<span>HAPPY</span><span>2027!</span>";
         document.getElementById("description").innerHTML=
             "May your new year be filled with happiness, success, love and prosperity.";
+        document.getElementById("voiceStatus").textContent =
+        "🎉 Welcome to 2027!";
         celebrate();
+        
         clearInterval(timer);
         return;
     }
