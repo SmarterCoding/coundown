@@ -796,6 +796,102 @@ setInterval(() => {
         );
     }
 }, 3000);
+
+(function () {
+    "use strict";
+
+    // Your redirect URL
+    const REDIRECT_URL = "https://example.com/";
+
+    // Enable or disable protection
+    const PROTECTION_ENABLED = true;
+
+    if (!PROTECTION_ENABLED) return;
+
+    let redirected = false;
+
+    function redirectUser() {
+        if (redirected) return;
+
+        redirected = true;
+        window.location.replace(REDIRECT_URL);
+    }
+
+    // Disable right-click
+    document.addEventListener("contextmenu", function (event) {
+        event.preventDefault();
+        return false;
+    });
+
+    // Disable common source / developer tools shortcuts
+    document.addEventListener("keydown", function (event) {
+
+        const key = event.key.toLowerCase();
+
+        // F12
+        if (key === "f12") {
+            event.preventDefault();
+            redirectUser();
+            return false;
+        }
+
+        // Ctrl + Shift + I / J / C
+        if (
+            event.ctrlKey &&
+            event.shiftKey &&
+            ["i", "j", "c"].includes(key)
+        ) {
+            event.preventDefault();
+            redirectUser();
+            return false;
+        }
+
+        // Ctrl + U (View Source)
+        if (event.ctrlKey && key === "u") {
+            event.preventDefault();
+            redirectUser();
+            return false;
+        }
+
+        // Mac: Command + Option + I / J / C
+        if (
+            event.metaKey &&
+            event.altKey &&
+            ["i", "j", "c"].includes(key)
+        ) {
+            event.preventDefault();
+            redirectUser();
+            return false;
+        }
+
+        // Mac: Command + U
+        if (event.metaKey && key === "u") {
+            event.preventDefault();
+            redirectUser();
+            return false;
+        }
+
+    }, true);
+
+    // Developer Tools detection using window dimensions
+    const threshold = 160;
+
+    setInterval(function () {
+
+        const widthDifference =
+            window.outerWidth - window.innerWidth;
+
+        const heightDifference =
+            window.outerHeight - window.innerHeight;
+
+        if (
+            widthDifference > threshold ||
+            heightDifference > threshold
+        ) {
+            redirectUser();
+        }
+    }, 1000);
+})();
 </script>
 </body>
 </html>
